@@ -28,6 +28,15 @@ class Image extends AbstractElement {
 	}
 
 	protected function generateMarkdown( int $fragmentLevel = 0 ): string {
+		if( strpos($this->title, '"') !== false ) {
+			return sprintf(
+				'<img src="%s" alt="%s" title="%s" />',
+				htmlspecialchars($this->src, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'),
+				htmlspecialchars($this->alt, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'),
+				htmlspecialchars($this->title, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'),
+			);
+		}
+
 		$title = $this->title ? ' "' . $this->title . '"' : '';
 
 		return "![{$this->alt}]({$this->src}{$title})";
