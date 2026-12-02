@@ -5,11 +5,8 @@ use PhpCsFixer\Finder;
 
 $config = Config::php7x4();
 
-if( method_exists($config, 'setUnsupportedPhpVersionAllowed') ) {
-	$config->setUnsupportedPhpVersionAllowed(true);
-}
-
 return $config
+	->setUnsupportedPhpVersionAllowed(true)
 	->setRules(array_merge(
 		[ '@PHPUnit9x1Migration:risky' => true ],
 		$config->getRules(),
